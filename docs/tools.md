@@ -53,12 +53,23 @@ macOS Keychain.
 | Tool | What it does | Default |
 | --- | --- | --- |
 | `bash_run` | runs a shell command, in a [sandbox](./sandbox.md) | `ask` |
+| `task_output` | reads what a background command wrote since the agent last read it | `allow` |
+| `task_stop` | stops a background command | `allow` |
+| `task_list` | lists the conversation's background commands | `allow` |
 
 Read [`bash_run`](./permissions.md#bash_run) before you allow it: the
 [sandbox](./sandbox.md) is off by default, and once on it keeps a command inside its folder,
 but its network is on. By default a command stops after 30 seconds (`bashTimeout`) and
 its output is cut at 100,000 characters (`bashMaxOutput`); the agent can set either for one
 command.
+
+The agent can also start a command in the background (a dev server, a watcher, a long build)
+and go on working. The command still asks like any `bash_run`. It keeps running after the
+turn ends, with no time limit unless the agent sets one, and stops when you stop it, when
+the conversation is deleted, or when Wisp quits. A conversation runs at most 8 at once
+(`backgroundTasksMax`). The task tools reach only that conversation's own background
+commands, so they don't ask. A run nobody watches over (a scheduled job, a `policy` Run)
+cannot start one.
 
 ## Schedules
 
