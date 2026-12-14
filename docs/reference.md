@@ -610,6 +610,7 @@ internals, or are set by Wisp Desktop or the build, and are not for operators. T
 | `contextWindowTokens` | `CONTEXT_WINDOW_TOKENS` | `262144` | the context window assumed when the model's own is not known |
 | `bashTimeout` | `BASH_TIMEOUT` | `30000` | how long one `bash_run` may take, in ms |
 | `bashMaxOutput` | `BASH_MAX_OUTPUT` | `100000` | characters of a command's output the model sees |
+| `backgroundTasksMax` | `BACKGROUND_TASKS_MAX` | `8` | background commands one conversation may run at once; one more is refused, not queued |
 | `fetchMaxLength` | `FETCH_MAX_LENGTH` | `50000` | characters of a fetched page the model sees |
 | `fsMaxFileSize` | `FS_MAX_FILE_SIZE` | `31457280` (30 MiB) | the largest file the file tools read |
 | `maxImageSizeBytes` | `MAX_IMAGE_SIZE_BYTES` | `10485760` (10 MiB) | the largest image a message may carry |
