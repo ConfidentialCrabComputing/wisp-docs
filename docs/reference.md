@@ -390,6 +390,7 @@ in [Plan and balance](billing.md).
 | `GET` | `/v1/connectors/{name}/drive-settings` | the Google Drive shared-drive allowlist |
 | `PUT` | `/v1/connectors/{name}/drive-settings` | replace the Google Drive shared-drive allowlist |
 | `GET` | `/v1/connectors/{name}/shared-drives` | the Google account's shared drives |
+| `GET` | `/v1/connectors/google-calendar/events` | the calls on the Google Calendar between `?from=` and `?to=`, both RFC 3339 times: timed events with a call link or another guest, which the account has not declined. `409` when Google Calendar is not connected or needs a new sign-in |
 
 ### Telegram
 
