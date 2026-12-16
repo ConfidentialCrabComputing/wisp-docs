@@ -128,6 +128,9 @@ wisp permissions set skill_fs_write ask
 | `preference_get` | reads a stored preference of the user | `allow` |
 | `preference_set` | stores a preference of the user | `allow` |
 | `spawn_agent` | starts a subagent for part of the task | `allow` |
+| `agent_output` | reads what a background subagent has written so far, or its conclusion | `allow` |
+| `agent_stop` | stops a background subagent | `allow` |
+| `agent_list` | lists the conversation's background subagents | `allow` |
 | `diagnostics_read` | reads the Runtime's recent errors and warnings | `allow` |
 | `recording_list` | lists meeting recordings | `allow` |
 | `recording_read` | reads a recording's transcript | `allow` |
@@ -155,10 +158,49 @@ Switching modes deletes nothing. Back on **Shared**, the shared memories are rec
 and the memories a chat with no Project kept for itself stay its own; when that chat is opened
 in a Project, they become the Project's.
 
-A subagent can use every tool the agent has, writing files included, unless the agent
-narrows it to the read tools and `bash_run`. Its tool calls go through the same Rules as the
-agent's own. It has no step or time limit by default; `subagentTimeoutMs` in the
+## Subagents
+
+`spawn_agent` hands part of a task to a subagent, which works on it with its own tools and answers
+with what it found. Wisp picks one of the subagents you have, or makes a general one for the job:
+
+| Subagent | What it does | Tools |
+| --- | --- | --- |
+| **Explore** (`explore`) | finds and explains the files and code relevant to a question | the read tools and `bash_run` |
+| **Plan** (`plan`) | writes a step-by-step plan, with the files to change and the risks | the read tools and `bash_run` |
+| **Researcher** (`researcher`) | researches a question on the web and in your files, with sources | the read tools, `bash_run` and the connectors |
+| **Reviewer** (`reviewer`) | reviews code or a change and ranks what it finds | the read tools and `bash_run` |
+| **Coder** (`coder`) | makes code changes and runs the build and tests | every tool |
+| general | anything none of them fits | every tool, or the ones Wisp lists |
+
+In the app, **Subagents** on the right of a chat lists them. You can change any of them: its name,
+the description Wisp reads to decide when to use it, its model (the chat's, or one of its own), its
+prompt and its tools. **New agent** adds your own, and **Delete** deletes one of yours. A built-in
+is never deleted: **Disable** turns it off, so Wisp stops offering it, and **Enable** turns it back on.
+**Reset** brings a built-in back as it shipped, turned on, with none of your changes.
+They are the same in every chat. Type `@` in a message to name one, and Wisp hands it that part of
+the task. Scripts reach the same list on [`/v1/subagents`](reference.md#routes).
+
+You can also talk to one. The row above your name in the sidebar shows **Wisp**, the main agent, and
+the two subagents you use most; click one and it answers the open chat from your next message, or
+the new chat you are about to start. It answers with its own prompt instead of Wisp's, still under
+your rules, with its own tools, and on its own model if it has one. Click **Wisp** to go back. Wisp
+itself is built in and cannot be changed. Each chat keeps its own pick, and a new chat starts with
+Wisp.
+
+A subagent never starts another subagent and never asks you a question. Its tool calls go through the
+same Rules as the agent's own. It has no step or time limit by default; `subagentTimeoutMs` in the
 [configuration](./reference.md#configuration) sets a time limit.
+
+The agent can also start a subagent in the background and go on working, or end its turn,
+while it runs. A background subagent cannot use any tool that would ask you first: such a
+call is refused and the subagent is told so, because once the turn is over there is no chat
+to show the question in. It stops when you stop it, when the conversation is deleted, or when
+Wisp quits. A conversation runs at most 4 at once (`backgroundAgentsMax`). The agent tools
+reach only that conversation's own subagents, so they don't ask. A run nobody watches over
+(a scheduled job, a `policy` Run) cannot start one.
+
+Deleting a conversation that still has background commands or subagents running asks first,
+and stops them if you go ahead.
 
 ## Connector tools
 
