@@ -99,8 +99,9 @@ a fire.
 
 - **One Run per Session at a time.** Others wait in the Session's queue, up to
   `maxQueuedRunsPerSession` (10). Beyond that, a new Run is refused with `409`.
-- **`maxConcurrentRuns` (3) across the whole Runtime.** Beyond it, a Run waits for a free
-  slot, its connection held open, just as it waits in a Session's queue.
+- **`maxConcurrentRuns` (10 by default) across the whole Runtime.** When all slots are
+  busy, new Runs wait for a free slot. A Run waiting for your answer releases its slot
+  and resumes immediately when you reply, so the limit can briefly be exceeded.
 - **Cancelling is per Session.** `wisp cancel <session>` or `POST /v1/sessions/{id}/cancel`
   stops the current Run and everything queued behind it, each `cancelled`.
 
