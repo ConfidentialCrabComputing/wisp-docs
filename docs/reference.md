@@ -289,8 +289,7 @@ Every Event carries `seq` and `kind`. In the order a Run makes them:
 | `PUT` | `/v1/subagents/{id}` | change one with the same fields; a built-in's change is kept as its edit. The one token or a `full` token |
 | `DELETE` | `/v1/subagents/{id}` | delete one of yours, or turn a built-in off, keeping its edits; answers as `GET`. A subagent that is off (`enabled: false`) is left out of what Wisp offers and `spawn_agent` refuses it. The one token or a `full` token |
 | `POST` | `/v1/subagents/{id}/reset` | bring a built-in back as shipped: its edits dropped and turned on; `409` for one of yours. The one token or a `full` token |
-| `GET` | `/v1/sessions/{id}/agent` | the [subagent](tools.md#subagents) that answers the Session: `{ agentId }`, `null` for Wisp, and `null` too once the picked one is deleted or turned off. The one token or a `full` token |
-| `PUT` | `/v1/sessions/{id}/agent` | pick the subagent that answers from the next turn with `{ agentId }`, or `null` for Wisp; answers as `GET`. `404` for an unknown Session or subagent, `409` for one turned off. The one token or a `full` token |
+| `POST` | `/v1/subagents/{id}/chat` | the [subagent](tools.md#subagents)'s one chat, as a Session: the one it has (`200`), or a new chat outside a Project made for it (`201`). Its Session's `agentId` names the agent; Wisp's chats have `null`. `404` for an unknown subagent, `409` for one turned off. The one token or a `full` token |
 | `GET` | `/v1/audit` | the audit, newest first; filter with `sessionId` and `tool`, page with `limit` and `cursor` (the answer's `nextCursor`) |
 | `GET` | `/v1/sessions/{id}/audit` | one Session's audit, paged with `limit` and `offset` |
 | `GET` | `/v1/sandbox` | the `bash_run` sandbox switches: `enabled` and `allowNetwork` |

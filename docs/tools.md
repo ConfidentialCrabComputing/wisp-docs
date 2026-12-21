@@ -180,12 +180,14 @@ is never deleted: **Disable** turns it off, so Wisp stops offering it, and **Ena
 They are the same in every chat. Type `@` in a message to name one, and Wisp hands it that part of
 the task. Scripts reach the same list on [`/v1/subagents`](reference.md#routes).
 
-You can also talk to one. The row above your name in the sidebar shows **Wisp**, the main agent, and
-the two subagents you use most; click one and it answers the open chat from your next message, or
-the new chat you are about to start. It answers with its own prompt instead of Wisp's, still under
-your rules, with its own tools, and on its own model if it has one. Click **Wisp** to go back. Wisp
-itself is built in and cannot be changed. Each chat keeps its own pick, and a new chat starts with
-Wisp.
+You can also talk to one. The top of the right rail shows **Wisp**, the main agent, and the two
+subagents you use most; click one to open your chat with it. Each subagent has one chat that keeps
+going: click it again tomorrow and you are back in the same conversation. It works like a new chat
+with Wisp outside a Project, with a folder of its own, but it answers with its own prompt instead of
+Wisp's, still under your rules, with its own tools, and on its own model if it has one. Its chat
+stays on the rail, not in the sidebar's list. Click **Wisp** to go back to your chats with Wisp; Wisp
+itself is built in and cannot be changed. Turning a built-in off keeps its chat for when you turn it
+back on; deleting one of yours moves its chat into the sidebar as an ordinary chat with Wisp.
 
 A subagent never starts another subagent and never asks you a question. Its tool calls go through the
 same Rules as the agent's own. It has no step or time limit by default; `subagentTimeoutMs` in the
@@ -198,6 +200,11 @@ to show the question in. It stops when you stop it, when the conversation is del
 Wisp quits. A conversation runs at most 4 at once (`backgroundAgentsMax`). The agent tools
 reach only that conversation's own subagents, so they don't ask. A run nobody watches over
 (a scheduled job, a `policy` Run) cannot start one.
+
+In the app, a conversation's background commands and subagents gather in a **Background**
+chip above the message box, with how many there are and a dot while one still runs. Click it
+to list them: each opens in a side panel, where you can follow what it does, and running ones
+can be stopped from the list.
 
 Deleting a conversation that still has background commands or subagents running asks first,
 and stops them if you go ahead.
