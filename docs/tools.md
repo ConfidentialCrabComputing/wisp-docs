@@ -180,14 +180,14 @@ is never deleted: **Disable** turns it off, so Wisp stops offering it, and **Ena
 They are the same in every chat. Type `@` in a message to name one, and Wisp hands it that part of
 the task. Scripts reach the same list on [`/v1/subagents`](reference.md#routes).
 
-You can also talk to one. The top of the right rail shows **Wisp**, the main agent, and the two
-subagents you use most; click one to open your chat with it. Each subagent has one chat that keeps
-going: click it again tomorrow and you are back in the same conversation. It works like a new chat
-with Wisp outside a Project, with a folder of its own, but it answers with its own prompt instead of
-Wisp's, still under your rules, with its own tools, and on its own model if it has one. Its chat
-stays on the rail, not in the sidebar's list. Click **Wisp** to go back to your chats with Wisp; Wisp
-itself is built in and cannot be changed. Turning a built-in off keeps its chat for when you turn it
-back on; deleting one of yours moves its chat into the sidebar as an ordinary chat with Wisp.
+You can also talk to one. The top of the right rail shows every subagent you have turned on;
+click one to open your chat with it. Each subagent has one chat that keeps going: click it again
+tomorrow and you are back in the same conversation. It works like a new chat with Wisp outside a
+Project, with a folder of its own, but it answers with its own prompt instead of Wisp's, still under
+your rules, with its own tools, and on its own model if it has one. Its chat stays on the rail, not
+in the sidebar's list; your chats with Wisp are in the sidebar, and Wisp itself is built in and
+cannot be changed. Turning a built-in off keeps its chat for when you turn it back on; deleting one
+of yours moves its chat into the sidebar as an ordinary chat with Wisp.
 
 A subagent never starts another subagent and never asks you a question. Its tool calls go through the
 same Rules as the agent's own. It has no step or time limit by default; `subagentTimeoutMs` in the
