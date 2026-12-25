@@ -74,7 +74,7 @@ reached by a browser. The full API, with request and response schemas, is at
 
 | method | route | what it does |
 | --- | --- | --- |
-| `POST` | `/v1/sessions` | open a Session; with `selection`, its [Model Selection](#the-model) |
+| `POST` | `/v1/sessions` | open a Session; with `selection`, its [Model Selection](#the-model); with `agentId`, a fresh chat that [subagent](tools.md#subagents) answers |
 | `GET` | `/v1/sessions` | list Sessions |
 | `GET` | `/v1/sessions/{id}` | one Session, with its own `selection` (`null` when it has none) and `effectiveSelection`, what its next Run resolves to |
 | `PATCH` | `/v1/sessions/{id}` | rename a Session, set or clear (`null`) its `selection`, or give a Desk Session a Project with `projectRoot`: once only, never moved again (`409` when it already has one) |
@@ -284,6 +284,12 @@ Every Event carries `seq` and `kind`. In the order a Run makes them:
 | `GET` | `/v1/settings/memory` | how [Memory](tools.md#memory-and-other-agent-tools) runs, for every Session: `{ mode }`, which is `shared` (the default), `project` (this project only) or `off`. The one token or a `full` token |
 | `PUT` | `/v1/settings/memory` | set it with `{ mode }`, at once: from the next memory read or write, in a turn already running too; answers as `GET`. The one token or a `full` token |
 | `GET` | `/v1/skills` | the Skills the Runtime can run |
+| `GET` | `/v1/subagents` | the [subagents](tools.md#subagents) `spawn_agent` can name: `{ agents }`, the built-ins as you left them, then yours; each has `builtin`, `edited`, `enabled` and `uses`, the times it was picked for a chat, named with `@` or started by name. The one token or a `full` token |
+| `POST` | `/v1/subagents` | add one with `{ name, description, prompt, tools, model, enabled }`; `tools` and `model` are `null` for every tool and the chat's model, and `enabled` is `true` when left out. Its `id` is made from its name. The one token or a `full` token |
+| `PUT` | `/v1/subagents/{id}` | change one with the same fields; a built-in's change is kept as its edit. The one token or a `full` token |
+| `DELETE` | `/v1/subagents/{id}` | delete one of yours, or turn a built-in off, keeping its edits; answers as `GET`. A subagent that is off (`enabled: false`) is left out of what Wisp offers and `spawn_agent` refuses it. The one token or a `full` token |
+| `POST` | `/v1/subagents/{id}/reset` | bring a built-in back as shipped: its edits dropped and turned on; `409` for one of yours. The one token or a `full` token |
+| `POST` | `/v1/subagents/{id}/chat` | the [subagent](tools.md#subagents)'s one endless chat, as a Session: the one it has (`200`), or a new chat outside a Project made for it (`201`). A Session's `agentId` names the agent answering it (`null` for Wisp) and `endless` is `true` for this chat, `false` for a fresh chat with the agent. `404` for an unknown subagent, `409` for one turned off. The one token or a `full` token |
 | `GET` | `/v1/audit` | the audit, newest first; filter with `sessionId` and `tool`, page with `limit` and `cursor` (the answer's `nextCursor`) |
 | `GET` | `/v1/sessions/{id}/audit` | one Session's audit, paged with `limit` and `offset` |
 | `GET` | `/v1/sandbox` | the `bash_run` sandbox switches: `enabled` and `allowNetwork` |
@@ -612,6 +618,7 @@ internals, or are set by Wisp Desktop or the build, and are not for operators. T
 | `bashTimeout` | `BASH_TIMEOUT` | `30000` | how long one `bash_run` may take, in ms |
 | `bashMaxOutput` | `BASH_MAX_OUTPUT` | `100000` | characters of a command's output the model sees |
 | `backgroundTasksMax` | `BACKGROUND_TASKS_MAX` | `8` | background commands one conversation may run at once; one more is refused, not queued |
+| `backgroundAgentsMax` | `BACKGROUND_AGENTS_MAX` | `4` | background subagents one conversation may run at once; one more is refused, not queued |
 | `fetchMaxLength` | `FETCH_MAX_LENGTH` | `50000` | characters of a fetched page the model sees |
 | `fsMaxFileSize` | `FS_MAX_FILE_SIZE` | `31457280` (30 MiB) | the largest file the file tools read |
 | `maxImageSizeBytes` | `MAX_IMAGE_SIZE_BYTES` | `10485760` (10 MiB) | the largest image a message may carry |
