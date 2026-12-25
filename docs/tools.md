@@ -180,14 +180,21 @@ is never deleted: **Disable** turns it off, so Wisp stops offering it, and **Ena
 They are the same in every chat. Type `@` in a message to name one, and Wisp hands it that part of
 the task. Scripts reach the same list on [`/v1/subagents`](reference.md#routes).
 
-You can also talk to one. The top of the right rail shows every subagent you have turned on;
+You can also talk to one. The sidebar's **Agents** section lists every subagent you have turned on;
 click one to open your chat with it. Each subagent has one chat that keeps going: click it again
-tomorrow and you are back in the same conversation. It works like a new chat with Wisp outside a
-Project, with a folder of its own, but it answers with its own prompt instead of Wisp's, still under
-your rules, with its own tools, and on its own model if it has one. Its chat stays on the rail, not
-in the sidebar's list; your chats with Wisp are in the sidebar, and Wisp itself is built in and
-cannot be changed. Turning a built-in off keeps its chat for when you turn it back on; deleting one
-of yours moves its chat into the sidebar as an ordinary chat with Wisp.
+tomorrow and you are back in the same conversation, and the agent's row shows when it has answered
+something you have not read yet. Its **+** adds a subagent, and its settings button opens the
+Subagents panel.
+
+For a task of its own, start a fresh chat instead: **New Chat** asks who the chat is with, **Wisp only**
+or one of your subagents. A fresh chat with a subagent sits in **Recent chats** with your other chats,
+and you can have as many as you like.
+
+Either way the chat works like a new chat with Wisp outside a Project, with a folder of its own, but
+the subagent answers with its own prompt instead of Wisp's, still under your rules, with its own tools,
+and on its own model if it has one. Wisp itself is built in and cannot be changed. Turning a built-in
+off keeps its chats for when you turn it back on; deleting one of yours turns its chats into ordinary
+chats with Wisp.
 
 A subagent never starts another subagent and never asks you a question. Its tool calls go through the
 same Rules as the agent's own. It has no step or time limit by default; `subagentTimeoutMs` in the
